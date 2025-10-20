@@ -1,0 +1,73 @@
+
+<div class="contenedor">
+    <div class="row">
+        <div class="header-calendar">
+            <div>
+                <button (click)="calenServ.cambiarMes(-1)" class="btn-prev">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-caret-left-fill" viewBox="0 0 16 16">
+                        <path d="m3.86 8.753 5.482 4.796c.646.566 1.658.106 1.658-.753V3.204a1 1 0 0 0-1.659-.753l-5.48 4.796a1 1 0 0 0 0 1.506z"/>
+                    </svg>
+                    Anterior
+                </button>
+            </div>
+            <div class="header-fecha">
+                <p>{{calenServ.nombreMesActualEsServ | slice:0:3}} {{calenServ.fechaSeleccionadaServ | date: 'yyy' }}</p>
+            </div>
+            <div>
+                <button (click)="calenServ.cambiarMes(1)" class="btn-next">
+                    Siguiente
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor" class="bi bi-caret-right-fill" viewBox="0 0 16 16">
+                        <path d="m12.14 8.753-5.482 4.796c-.646.566-1.658.106-1.658-.753V3.204a1 1 0 0 1 1.659-.753l5.48 4.796a1 1 0 0 1 0 1.506z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- <div class="contenedor">
+            <div class="row">
+                <div class="col" *ngFor="let datos of apiService.publicacionesBd">
+                    <p>descripcion {{datos.descripcion}}</p>
+                    <p>fecha: {{datos.fecha}}</p>
+                    <p>color: {{datos.color}}</p>
+                </div>
+            </div>
+        </div> -->
+        <div class="calendario-body">
+            <ol class="calendario-dias">
+                <li *ngFor="let day of calenServ.diasSemanales" class="day-name">
+                    <p [ngClass]="{'styleColorRojoDiaDomingo': day == 'domingo' }">
+                        {{day | slice:0:3}}
+                    </p>
+                </li>
+            </ol>
+            <ol class="calendario-fechas">
+                <li [style.gridColumnStart]="first ? day ?.indexWeek : 'auto'"
+                    *ngFor="let day of calenServ.monthSelect; index as index; let first = first"
+                >
+                    <button class="btn" (click)="mostrarDia(day.fechaCompleta)">
+                        <p *ngIf="fechas[0] == day.fechaCompleta">{{index}}hola</p>
+                        <p [ngClass]="{
+                                        'styleColorWhiteFechaActual': day.fechaCompleta == calenServ.fechaCompletaActual, 
+                                        'styleColorRojoDiaDomingo': day.nameDia == 'domingo', 
+                                        'styleColorWhiteDiaDomingo': day.nameDia != 'domingo',
+                                        'styleBorderColorBlueTareaAsignada': day.fechaCompleta == calenServ.fechaNumerica[0][index+1]
+                                    }"
+                                    >{{day.value}}</p>
+                        <!-- <p [ngClass]="{'styleColorRojo': day?.nameDia == 'domingo' }">{{day.value}}</p> -->
+                    </button>
+                </li>
+            </ol>
+        </div>
+    </div>
+  
+</div>
+
+<div *ngIf="mensaje != ''">
+    
+    <form [formGroup]="formularioTurno" (ngSubmit)="pedirTurno()">
+        <p>{{mensaje}}</p>
+        <input placeholder="Ingrese horario" formControlName="horario">
+        <button>Agendar Turno</button>
+        {{mensajeHorario}}
+    </form>
+</div>
+

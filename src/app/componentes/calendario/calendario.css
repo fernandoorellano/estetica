@@ -1,0 +1,189 @@
+.contenedor {
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+    width: 100%;
+    /* padding-top: 10px; */
+    padding-bottom: 10px;
+}
+
+@media (max-width: 800px){
+    .contenedor{
+        padding-top: 10px;
+    }
+}
+
+.styleColorRojoDiaDomingo{
+    color: red;
+}
+
+.styleColorWhiteDiaDomingo{
+    color: rgb(179, 12, 90);
+}
+
+.styleColorRojo{
+    color: red;
+    background-color: aliceblue;
+}
+
+.styleColorWhiteFechaActual{
+    background-color: red;
+    color: rgb(4, 70, 127);
+    /* border-radius: 13px; */
+    border: 1px solid white;
+}
+
+.styleBorderColorBlueTareaAsignada{
+    border-bottom: 2px solid blue;
+    border-radius: 0px;
+}
+
+.row{
+    text-align: center;
+    width: 50vw;
+}
+
+@media (max-width: 800px){
+    .row{
+        width: 95vw;
+    }
+}
+
+.header-calendar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    /* border: 1px solid white; */
+    border-radius: 10px;
+    height: 45px;
+    margin-bottom: 10px;
+}
+
+@media (max-width: 800px){
+    .header-calendar{
+        margin-bottom: 3px;
+    }
+}
+
+.btn-prev:active, .btn-next:active{
+    color: rgb(108, 7, 7);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-prev, .btn-next{
+    background-color: rgba(255, 255, 255, 0.2);
+    border: 1px solid transparent;
+    color: rgb(136, 194, 10);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+}
+
+.header-fecha p{
+    color: rgb(24, 68, 107);
+    font-weight: 600;
+    text-transform: uppercase;
+    margin: 0;
+    padding: 0;
+}
+
+.calendario-body{
+    margin-top: 10px;
+    padding-top: 10px;
+    background-color: rgba(255, 255, 255, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@media (max-width: 800px){
+    .calendario-body{
+        margin-top: 0px;
+    }
+}
+
+ol {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    margin-bottom: 0;
+    width: 400px;
+}
+
+@media (max-width: 800px){
+    ol{
+        width: 95vw;
+        margin-right: 20px;
+    }
+}
+
+.calendario-fechas{
+    height: 250px;
+    border: 1px solid;
+}
+
+.calendario-dias{
+    border: 1px solid;
+    height: 30px;
+}
+
+@media (max-width: 800px){
+    .calendario-fechas, .calendario-dias{
+        border: none;
+    }
+}
+
+.day-name{
+    height: 30px;
+    margin: 0;
+    color: rgb(0, 0, 0);
+}
+
+.day-name p{
+    margin: 0;
+    text-transform: uppercase;
+    font-weight: 500;
+    font-size: 13px;
+}
+
+li{
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+button.btn{
+    border-radius: 0%;
+}
+
+.btn{
+    margin: 0;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    /* border: 1px solid white; */
+    background-color:transparent;
+
+    border: none;
+}
+
+.btn p{
+    margin: 0;
+    width: 30px;
+    height: 30px;
+    /* border-radius: 13px; */
+    padding: 3px;
+    font-weight: 600;
+}
+
+.first-day {
+    grid-column-start: var(--first-day-start, 0);
+}
